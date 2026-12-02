@@ -87,11 +87,11 @@ export default function FeatureSensitivitaet({ station }) {
         const vec = buildFeatureVector({ ...inputs, [sweep.key]: v }, weights.mlp.features)
         return {
           x: v,
-          MLP: mlpForward(vec, weights.mlp),
+          DNN: mlpForward(vec, weights.mlp),
           LR: linearForward(vec, weights.linear)
         }
       })
-      const mlpVals = data.map((d) => d.MLP)
+      const mlpVals = data.map((d) => d.DNN)
       const sensitivity = Math.max(...mlpVals) - Math.min(...mlpVals)
       return { sweep, data, sensitivity }
     })
@@ -132,7 +132,7 @@ export default function FeatureSensitivitaet({ station }) {
       <div className="stagger-in">
         <h1 className="mb-2">
           <span className="text-[var(--text-secondary)]">Worauf</span> reagiert das
-          MLP eigentlich?
+          DNN eigentlich?
         </h1>
         <p className="text-sm text-[var(--text-secondary)] max-w-prose">
           {station.name} · {station.direction} — verändere ein Feature isoliert
@@ -288,7 +288,7 @@ export default function FeatureSensitivitaet({ station }) {
                     <Tooltip content={<CustomTooltip sweep={sweep} />} />
                     <Line
                       type="monotone"
-                      dataKey="MLP"
+                      dataKey="DNN"
                       stroke="var(--accent)"
                       strokeWidth={2}
                       dot={false}
