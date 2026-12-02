@@ -111,15 +111,20 @@ function CustomTooltip({ active, payload, label }) {
   )
 }
 
-export default function LiveVorhersage({ station, onGoToMap }) {
+export default function LiveVorhersage({ station, presetInputs, onGoToMap }) {
   const { loading, weights, error } = useModelWeights(station.id)
-  const [inputs, setInputs] = useState(todayInputs)
+  // Voreinstellungen aus der Adresse haben Vorrang vor dem heutigen Datum
+  const [inputs, setInputs] = useState(() =>
+    presetInputs ? { ...todayInputs(), ...presetInputs } : todayInputs()
+  )
   // Sichtbarkeit der Modelle im 24-Stunden-Verlauf (mindestens eines bleibt an)
   const [showMlp, setShowMlp] = useState(true)
   const [showLr, setShowLr] = useState(true)
 
   // Aktuelles Wetter für Kanton Schwyz (47.02°N, 8.65°E) von Open-Meteo laden
+  // (entfällt, wenn die Eingaben aus der Adresse kommen)
   useEffect(() => {
+    if (presetInputs) return
     fetch(
       'https://api.open-meteo.com/v1/forecast?latitude=47.02&longitude=8.65' +
       '&current=temperature_2m,precipitation,snowfall,weathercode,cloud_cover,is_day&timezone=Europe%2FZurich'

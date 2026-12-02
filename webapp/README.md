@@ -23,6 +23,27 @@ Die App ist dann unter http://localhost:5173 erreichbar.
 | Datums-Analyse | Stündlicher Vergleich Tatsächlich vs. Vorhersage für ein gewähltes Datum |
 | Feature-Sensitivität | Wie reagiert das MLP auf Änderungen einzelner Features? (2×2 Grid + Feature-Wichtigkeit) |
 
+## Ansicht per Link voreinstellen
+
+Über Parameter in der Adresse lässt sich eine Ansicht mit festen Werten direkt öffnen (`src/utils/urlPreset.js`). Kommen die Eingaben der Live-Vorhersage aus der Adresse, wird das aktuelle Wetter nicht geladen.
+
+| Parameter | Bedeutung |
+|-----------|-----------|
+| `ansicht` | `karte`, `vorhersage`, `datum`, `feiertage`, `schulferien`, `sensitivitaet`, `anomalie` |
+| `station` | Stations-ID, z. B. `720_Schwyz_R1` |
+| `datum` | Datum der Datums-Analyse, `JJJJ-MM-TT` |
+| `stunde`, `wochentag`, `monat`, `tag`, `jahr` | Kalender der Live-Vorhersage (Wochentag 0 = Montag) |
+| `temp`, `regen`, `sonne`, `schnee` | Wetter der Live-Vorhersage (°C, mm, min/h, cm) |
+| `wetter` | `klar`, `bewoelkt`, `regen`, `schnee` |
+| `feiertag`, `ferien` | `0` oder `1` |
+
+Beispiele:
+
+```
+/?ansicht=datum&station=720_Schwyz_R1&datum=2025-02-06
+/?ansicht=vorhersage&station=720_Schwyz_R1&stunde=3&wochentag=3&monat=2&tag=6&jahr=2025&temp=2&regen=0&sonne=0&schnee=0&wetter=bewoelkt&feiertag=0&ferien=0
+```
+
 ## Daten-Layout
 
 ```
