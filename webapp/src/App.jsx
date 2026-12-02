@@ -7,13 +7,17 @@ import FeatureSensitivitaet from './components/FeatureSensitivitaet.jsx'
 import FeiertagsAnalyse from './components/FeiertagsAnalyse.jsx'
 import SchulferienAnalyse from './components/SchulferienAnalyse.jsx'
 import AnomalieExplorer from './components/AnomalieExplorer.jsx'
+import { readUrlPreset } from './utils/urlPreset.js'
+
+// Voreinstellungen aus der Adresse (z. B. Demo-Link), einmal beim Laden gelesen
+const urlPreset = readUrlPreset()
 
 // Hauptkomponente: globaler Zustand (aktive Ansicht + gewählte Station)
 export default function App() {
-  const [view, setView] = useState('karte')
+  const [view, setView] = useState(urlPreset.view || 'karte')
   const [stations, setStations] = useState([])
   const [selectedStationId, setSelectedStationId] = useState(null)
-  const [datumInitialDate, setDatumInitialDate] = useState('')
+  const [datumInitialDate, setDatumInitialDate] = useState(urlPreset.datum)
   const [error, setError] = useState(null)
 
   // Stations-Liste einmalig laden
@@ -25,7 +29,10 @@ export default function App() {
       })
       .then((data) => {
         setStations(data)
-        if (data.length > 0) setSelectedStationId(data[0].id)
+        if (data.length === 0) return
+        // Station aus der Adresse übernehmen, falls vorhanden
+        const fromUrl = data.find((s) => s.id === urlPreset.stationId)
+        setSelectedStationId(fromUrl ? fromUrl.id : data[0].id)
       })
       .catch((err) => setError(err.message))
   }, [])
@@ -90,6 +97,7 @@ export default function App() {
         {view === 'vorhersage' && selectedStation && (
           <LiveVorhersage
             station={selectedStation}
+            presetInputs={urlPreset.inputs}
             onGoToMap={() => setView('karte')}
           />
         )}
