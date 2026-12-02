@@ -141,7 +141,7 @@ export default function StationsMap({ stations, selectedStationId, onSelectStati
           <h1 className="mb-2">Stationskarte</h1>
           <p className="text-sm text-[var(--text-secondary)] max-w-prose">
             Fünf ASTRA-Messstellen im Kanton Schwyz, je zwei Fahrtrichtungen. Die
-            Zahl neben der Richtung ist das R² des MLP auf den Testdaten. Ein Klick
+            Zahl neben der Richtung ist das R² des DNN auf den Testdaten. Ein Klick
             auf eine Richtung öffnet die Live-Vorhersage.
           </p>
         </div>
@@ -239,8 +239,8 @@ export default function StationsMap({ stations, selectedStationId, onSelectStati
                 <Header k="direction">Richtung</Header>
                 <Header k="lrMae" right>LR MAE</Header>
                 <Header k="lrR2" right>LR R²</Header>
-                <Header k="mlpMae" right>MLP MAE</Header>
-                <Header k="mlpR2" right>MLP R²</Header>
+                <Header k="mlpMae" right>DNN MAE</Header>
+                <Header k="mlpR2" right>DNN R²</Header>
                 <Header k="improvement" right>Verbesserung</Header>
               </tr>
             </thead>

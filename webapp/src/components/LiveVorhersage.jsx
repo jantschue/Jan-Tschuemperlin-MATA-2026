@@ -176,7 +176,7 @@ export default function LiveVorhersage({ station, onGoToMap }) {
       const v = buildFeatureVector({ ...inputs, hour: h }, weights.mlp.features)
       return {
         hour: h,
-        MLP: mlpForward(v, weights.mlp),
+        DNN: mlpForward(v, weights.mlp),
         LR: linearForward(v, weights.linear)
       }
     })
@@ -217,7 +217,7 @@ export default function LiveVorhersage({ station, onGoToMap }) {
           – für diese Bedingungen?
         </h1>
         <p className="text-sm text-[var(--text-secondary)] max-w-prose">
-          Stelle Uhrzeit, Wetter und Kalender frei ein. MLP und lineare Regression
+          Stelle Uhrzeit, Wetter und Kalender frei ein. DNN und lineare Regression
           rechnen die Prognose live im Browser.
         </p>
       </div>
@@ -361,7 +361,7 @@ export default function LiveVorhersage({ station, onGoToMap }) {
         <section className="lg:col-span-3 space-y-6 stagger-in" style={{ animationDelay: '80ms' }}>
           <div className="grid sm:grid-cols-2 gap-4">
             <PredictionCard
-              title="MLP"
+              title="DNN"
               value={prediction.mlp}
               r2={mlpR2}
               color="var(--accent)"
@@ -397,7 +397,7 @@ export default function LiveVorhersage({ station, onGoToMap }) {
                     content={<CustomTooltip />}
                   />
                   {showMlp && (
-                    <Bar dataKey="MLP" name="MLP" animationDuration={400} radius={[2, 2, 0, 0]}>
+                    <Bar dataKey="DNN" name="DNN" animationDuration={400} radius={[2, 2, 0, 0]}>
                       {dayPredictions.map((entry, i) => (
                         <Cell
                           key={`mlp-${i}`}
@@ -424,7 +424,7 @@ export default function LiveVorhersage({ station, onGoToMap }) {
             <div className="flex items-center gap-5 mt-3 text-xs text-[var(--text-muted)]">
               <LegendToggle
                 color="var(--accent)"
-                label="MLP"
+                label="DNN"
                 checked={showMlp}
                 disabled={showMlp && !showLr}
                 onChange={setShowMlp}

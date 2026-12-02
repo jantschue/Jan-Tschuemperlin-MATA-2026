@@ -37,7 +37,7 @@ const SEARCH_TYPES = [
   {
     id: 'outlier',
     label: 'Relative Ausreisser',
-    desc: 'Stunden mit überdurchschnittlich hohem prozentualen MLP-Fehler'
+    desc: 'Stunden mit überdurchschnittlich hohem prozentualen DNN-Fehler'
   },
   {
     id: 'weekday',
@@ -106,7 +106,7 @@ function buildContextText(row, allData) {
     rank >= 10 && rank < 50 ? ` Rang ${rank + 1} der grössten Abweichungen im Datensatz.` : ''
 
   return (
-    `Das MLP ${over ? 'überschätzte' : 'unterschätzte'} den Verkehr in der ` +
+    `Das DNN ${over ? 'überschätzte' : 'unterschätzte'} den Verkehr in der ` +
     `${timeLabel} am ${fmtDate(row.dt)} um ${String(row.hour).padStart(2, '0')}:00 Uhr ` +
     `um ${absErr} Fahrzeuge (${over ? '+' : '−'}${pct} %).${rankPart}`
   )
@@ -234,7 +234,7 @@ function DayChart({ stationId, dateStr, hour: highlightHour, actual: highlightAc
             }}
           />
           <Line type="monotone" dataKey="actual" name="Tatsächlich" stroke="var(--text-primary)" strokeWidth={2} dot={false} isAnimationActive={false} />
-          <Line type="monotone" dataKey="mlp"    name="MLP"         stroke="var(--accent)"        strokeWidth={2} dot={false} isAnimationActive={false} />
+          <Line type="monotone" dataKey="mlp"    name="DNN"         stroke="var(--accent)"        strokeWidth={2} dot={false} isAnimationActive={false} />
           <Line type="monotone" dataKey="lr"     name="LR"          stroke="var(--lr-color)"      strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
           <ReferenceDot
             x={highlightHour}
@@ -283,7 +283,7 @@ function ResultCard({ row, isExpanded, onToggle, onGoToDatum, allData }) {
             <span className="font-mono text-[var(--text-primary)]">{row.actual}</span>
           </span>
           <span>
-            <span className="text-[var(--text-muted)]">MLP </span>
+            <span className="text-[var(--text-muted)]">DNN </span>
             <span className="font-mono" style={{ color: 'var(--accent)' }}>{row.pred_mlp}</span>
           </span>
           <span>
@@ -526,7 +526,7 @@ export default function AnomalieExplorer({ stations, onGoToDatum }) {
           <section>
             <div className="eyebrow mb-2.5">Modell</div>
             <div className="radio-pill">
-              {[['mlp', 'MLP'], ['linear', 'LR'], ['both', 'Beide']].map(([v, lbl]) => (
+              {[['mlp', 'DNN'], ['linear', 'LR'], ['both', 'Beide']].map(([v, lbl]) => (
                 <span key={v}>
                   <input type="radio" name="ae-model" id={`ae-m-${v}`} checked={model === v} onChange={() => setModel(v)} />
                   <label htmlFor={`ae-m-${v}`}>{lbl}</label>

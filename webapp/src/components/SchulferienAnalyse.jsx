@@ -522,7 +522,7 @@ export default function SchulferienAnalyse({ station, stations }) {
 
           {cfMetrics && (
             <div className="grid sm:grid-cols-3 gap-4">
-              <MetricCard label="MLP MAE (Ø Tagesprofil)" value={cfMetrics.mae.toFixed(1)} unit="Fahrzeuge/h" accent="var(--accent)" />
+              <MetricCard label="DNN MAE (Ø Tagesprofil)" value={cfMetrics.mae.toFixed(1)} unit="Fahrzeuge/h" accent="var(--accent)" />
               <MetricCard label="Effekt des Flags" value={cfMetrics.flag.toFixed(1)} unit="Ø |mit − ohne| Fzg/h" accent="var(--lr-color)" />
               <MetricCard label="Speziell vs. Schulwoche" value={cfMetrics.special.toFixed(1)} unit="Ø |Ist − Referenz| Fzg/h" />
             </div>

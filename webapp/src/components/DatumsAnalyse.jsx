@@ -237,7 +237,7 @@ export default function DatumsAnalyse({ station, initialDate = '' }) {
                 <Line
                   type="monotone"
                   dataKey="mlp"
-                  name="MLP"
+                  name="DNN"
                   stroke="var(--accent)"
                   strokeWidth={2}
                   dot={false}
@@ -260,7 +260,7 @@ export default function DatumsAnalyse({ station, initialDate = '' }) {
                     stroke="var(--warning)"
                     strokeDasharray="3 3"
                     label={{
-                      value: 'Grösster MLP-Fehler',
+                      value: 'Grösster DNN-Fehler',
                       position: 'top',
                       fill: 'var(--warning)',
                       fontSize: 11
@@ -275,7 +275,7 @@ export default function DatumsAnalyse({ station, initialDate = '' }) {
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
-          label="MLP MAE"
+          label="DNN MAE"
           value={mlpMae.toFixed(1)}
           unit="Fahrzeuge/h"
           accent="var(--accent)"
@@ -287,12 +287,12 @@ export default function DatumsAnalyse({ station, initialDate = '' }) {
           accent="var(--lr-color)"
         />
         <MetricCard
-          label="Schlechteste Stunde (MLP)"
+          label="Schlechteste Stunde (DNN)"
           value={worst ? `${String(worst.hour).padStart(2, '0')}:00` : '–'}
           unit={worst ? `Abweichung ${worst.err >= 0 ? '+' : ''}${Math.round(worst.err)}` : ''}
         />
         <MetricCard
-          label="Beste Stunde (MLP)"
+          label="Beste Stunde (DNN)"
           value={best ? `${String(best.hour).padStart(2, '0')}:00` : '–'}
           unit={best ? `Abweichung ${best.err >= 0 ? '+' : ''}${Math.round(best.err)}` : ''}
         />
